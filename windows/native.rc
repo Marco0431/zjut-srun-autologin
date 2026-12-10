@@ -1,0 +1,26 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "settings.rc"
+1 RT_MANIFEST "app.manifest"
+102 RCDATA "../third_party/nlohmann/LICENSE.txt"
+1 VERSIONINFO
+FILEVERSION 2,4,0,0
+PRODUCTVERSION 2,4,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404B0"
+    BEGIN
+      VALUE "FileDescription", "校园网自动登录\0"
+      VALUE "ProductName", "校园网自动登录\0"
+      VALUE "FileVersion", "2.4.0\0"
+      VALUE "OriginalFilename", "SRunCampusLogin.exe\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x804, 1200
+  END
+END

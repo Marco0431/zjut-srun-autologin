@@ -1,0 +1,54 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "settings.h"
+
+IDD_CAMPUS_SETTINGS DIALOGEX 0, 0, 342, 319
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "校园网自动登录设置"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
+BEGIN
+    GROUPBOX        "自动登录", -1, 8, 5, 326, 68
+    LTEXT           "静默开始(&B)", -1, 18, 19, 48, 11
+    EDITTEXT        IDC_QUIET_START, 68, 16, 47, 15, ES_CENTER | ES_AUTOHSCROLL
+    LTEXT           "静默结束(&E)", -1, 137, 19, 48, 11
+    EDITTEXT        IDC_QUIET_END, 189, 16, 47, 15, ES_CENTER | ES_AUTOHSCROLL
+    LTEXT           "使用 24 小时制。时段可跨午夜，起止相同时全天允许登录。", -1, 18, 36, 306, 12
+    CONTROL         "登录 Windows 时自动启动(&A)", IDC_AUTOSTART, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 18, 51, 225, 15
+
+    GROUPBOX        "学校与账号", IDC_SCHOOL_GROUP, 8, 78, 326, 139
+    LTEXT           "当前学校(&H)", -1, 18, 94, 49, 11
+    COMBOBOX        IDC_SCHOOL_LIST, 68, 90, 181, 75, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "新增学校(&N)", IDC_ADD_SCHOOL, 256, 90, 67, 16
+    LTEXT           "认证网址(&L)", -1, 18, 115, 49, 11
+    EDITTEXT        IDC_SCHOOL_ADDRESS, 68, 111, 255, 16, ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "账号(&U)", -1, 18, 137, 46, 11
+    EDITTEXT        IDC_ACCOUNT, 68, 133, 149, 16, ES_AUTOHSCROLL
+    LTEXT           "按学校要求填写账号后缀", -1, 223, 137, 102, 11
+    LTEXT           "密码(&P)", -1, 18, 158, 46, 11
+    EDITTEXT        IDC_PASSWORD_NEW, 68, 154, 149, 16, ES_AUTOHSCROLL
+    PUSHBUTTON      "隐藏(&V)", IDC_TOGGLE_PASSWORD, 223, 154, 41, 16
+    CONTROL         "记住密码(&M)", IDC_REMEMBER_PASSWORD, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 270, 155, 54, 15
+    LTEXT           "", IDC_PASSWORD_STATUS, 68, 175, 255, 13
+    DEFPUSHBUTTON   "保存(&S)", IDOK, 208, 191, 55, 17
+    PUSHBUTTON      "取消", IDCANCEL, 269, 191, 55, 17
+
+    GROUPBOX        "最近日志", -1, 8, 222, 326, 88
+    LTEXT           "查看(&J)", -1, 18, 237, 28, 12
+    COMBOBOX        IDC_LOG_KIND, 49, 233, 91, 52, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "刷新(&R)", IDC_LOG_REFRESH, 271, 233, 52, 16
+    EDITTEXT        IDC_LOG_CONTENT, 18, 254, 305, 48, ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | WS_VSCROLL
+END
+
+IDD_ADD_SCHOOL DIALOGEX 0, 0, 294, 114
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "新增学校"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
+BEGIN
+    LTEXT           "学校名称(&N)", -1, 10, 13, 50, 11
+    EDITTEXT        IDC_NEW_SCHOOL_NAME, 64, 10, 219, 16, ES_AUTOHSCROLL
+    LTEXT           "认证网址(&U)", -1, 10, 35, 50, 11
+    EDITTEXT        IDC_NEW_SCHOOL_URL, 64, 32, 219, 16, ES_AUTOHSCROLL
+    LTEXT           "粘贴学校深澜认证网页的完整网址，保留网址中的 ac_id 参数。", -1, 10, 56, 273, 24
+    DEFPUSHBUTTON   "添加(&A)", IDOK, 167, 86, 55, 17
+    PUSHBUTTON      "取消", IDCANCEL, 228, 86, 55, 17
+END

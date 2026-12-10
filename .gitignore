@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+.vs/
+.venv/
+*.obj
+*.pdb
+*.exe
+*.log
+.env
+account.xml
+school-*-account.xml
+schools.dat

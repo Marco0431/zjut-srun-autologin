@@ -1,0 +1,31 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build native tray
+        shell: cmd
+        run: windows\build.cmd
+      - name: Run local portal and settings tests
+        shell: cmd
+        run: windows\tests\run.cmd
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install desktop test dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends python3-tk xvfb xauth
+      - name: Run local portal and settings tests
+        run: xvfb-run -a /usr/bin/python3 -m unittest discover -s tests -v
